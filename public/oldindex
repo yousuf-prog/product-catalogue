@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Product Catalogue</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <h1>Product Catalogue</h1>
+
+    <form id="addForm">
+      <input id="name" placeholder="Product name" required />
+      <input id="price" placeholder="Price" type="number" required />
+
+      <select id="category"></select>
+
+      <button type="submit">Add</button>
+    </form>
+
+    <p id="status">Loading…</p>
+
+    <ul id="list"></ul>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "tasks": {
+    "start": "deno run --allow-net --allow-read --allow-write --allow-env app.ts"
+  },
+  "imports": {
+    "oak": "https://deno.land/x/oak@v12.5.0/mod.ts",
+    "oak_sessions": "https://deno.land/x/oak_sessions@v4.1.9/mod.ts",
+    "sqlite": "https://deno.land/x/sqlite@v3.9.1/mod.ts",
+    "eta": "https://deno.land/x/eta@v2.2.0/mod.ts",
+    "bcrypt": "https://deno.land/x/bcrypt@v0.4.1/mod.ts"
+  }
+}

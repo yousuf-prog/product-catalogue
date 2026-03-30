@@ -1,0 +1,4 @@
+// Add this temporarily for debugging
+router.get("/test", (ctx) => {
+  ctx.response.body = "✅ Server is working! Routes are functioning.";
+});

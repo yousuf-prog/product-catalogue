@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar container">
+            <a href="/" class="logo">Catalogue<span>Dubai</span></a>
+            <ul class="nav-links">
+                <li><a href="/admin">Dashboard</a></li>
+                <li><a href="/admin/products">Products</a></li>
+                <li><a href="/admin/products/new">Add Product</a></li>
+                <li><form method="POST" action="/logout" class="inline-form"><button type="submit" class="btn-link">Logout</button></form></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <h1>Admin Dashboard</h1>
+        <div class="dashboard-links">
+            <a href="/admin/products" class="card">Manage Products</a>
+            <a href="/admin/products/new" class="card">Add New Product</a>
+        </div>
+    </main>
+</body>
+</html>

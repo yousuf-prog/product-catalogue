@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= it.product.name %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar container">
+            <a href="/" class="logo">Catalogue<span>Dubai</span></a>
+            <ul class="nav-links">
+                <li><a href="/products">Products</a></li>
+                <li><a href="/login">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <a href="/products" class="back-link">&larr; Back to all products</a>
+        <div class="detail-grid">
+            <div class="detail-image">
+                <img src="<%= it.product.image_url || '/images/placeholder.jpg' %>" alt="<%= it.product.name %>">
+            </div>
+            <div class="detail-info">
+                <h1><%= it.product.name %></h1>
+                <p class="category"><%= it.category.name %></p>
+                <p class="price"><%= it.product.price %> AED</p>
+                <p><%= it.product.description %></p>
+                <div class="meta">
+                    <small>Added: <%= it.product.created_at.toLocaleDateString() %></small><br>
+                    <small>Last updated: <%= it.product.updated_at.toLocaleDateString() %></small>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

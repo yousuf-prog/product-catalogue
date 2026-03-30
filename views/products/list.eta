@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar container">
+            <a href="/" class="logo">Catalogue<span>Dubai</span></a>
+            <ul class="nav-links">
+                <li><a href="/products">Products</a></li>
+                <li><a href="/login">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <h1>All Products</h1>
+        <form class="filter-form" method="GET" action="/products">
+            <label for="category">Filter by category:</label>
+            <select name="category" id="category" onchange="this.form.submit()">
+                <option value="">All</option>
+                <% it.categories.forEach(cat => { %>
+                    <option value="<%= cat.id %>" <%= it.selectedCategory === cat.id ? 'selected' : '' %>><%= cat.name %></option>
+                <% }) %>
+            </select>
+        </form>
+        <div class="product-grid">
+            <% it.products.forEach(product => { %>
+                <div class="product-card">
+                    <a href="/products/<%= product.id %>">
+                        <img src="<%= product.image_url || '/images/placeholder.jpg' %>" alt="<%= product.name %>">
+                        <h3><%= product.name %></h3>
+                        <p class="price"><%= product.price %> AED</p>
+                    </a>
+                </div>
+            <% }) %>
+        </div>
+    </main>
+</body>
+</html>

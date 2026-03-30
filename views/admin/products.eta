@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar container">
+            <a href="/" class="logo">Catalogue<span>Dubai</span></a>
+            <ul class="nav-links">
+                <li><a href="/admin">Dashboard</a></li>
+                <li><a href="/admin/products">Products</a></li>
+                <li><a href="/admin/products/new">Add Product</a></li>
+                <li><form method="POST" action="/logout" class="inline-form"><button type="submit" class="btn-link">Logout</button></form></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <h1>Manage Products</h1>
+        <a href="/admin/products/new" class="btn">Add New Product</a>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% it.products.forEach(product => { %>
+                    <tr>
+                        <td><%= product.id %></td>
+                        <td><%= product.name %></td>
+                        <td><%= product.price %> AED</td>
+                        <td><%= it.categories.find(c => c.id === product.category_id)?.name || 'Unknown' %></td>
+                        <td class="actions">
+                            <a href="/admin/products/<%= product.id %>/edit" class="btn-small">Edit</a>
+                            <form method="POST" action="/admin/products/<%= product.id %>/delete" style="display:inline;">
+                                <button type="submit" class="btn-small btn-danger" onclick="return confirm('Delete this product?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
